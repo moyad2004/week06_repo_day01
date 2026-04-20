@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analyze — SentimentAI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav>
+  <a href="/analyze" class="nav-brand">
+    <span class="nav-dot"></span>
+    <span class="nav-title">SentimentAI</span>
+  </a>
+  <a href="/analyze" class="active">Analyze</a>
+  <a href="/history">History</a>
+  <a href="/profile">Profile</a>
+  <a href="/logout" class="nav-logout">Logout</a>
+</nav>
+
+<main>
+  <div class="page-header">
+    <div class="page-tag">Text Analysis</div>
+    <h1 class="page-title">Sentiment Analyzer</h1>
+  </div>
+
+  <div class="card">
+    <form method="POST" class="analyze-form">
+      <textarea
+        id="textInput"
+        name="text"
+        placeholder="Paste or type any text here — a review, tweet, article excerpt..."
+        oninput="updateCounter(this)"
+      >{{ input_text or '' }}</textarea>
+      <div class="char-counter"><span id="charCount">0</span> characters</div>
+      <button type="submit" class="btn-analyze">Run analysis →</button>
+    </form>
+
+    {% if result %}
+    <div class="result-box">
+      <div class="result-label">Sentiment Result</div>
+
+      <div class="result-badge {{ label | lower }}">
+        {% if label == 'Positive' %}✦ Positive{% elif label == 'Negative' %}✗ Negative{% else %}◈ Neutral{% endif %}
+      </div>
+
+      <div class="score-bar-wrap">
+        <div class="score-bar-label">
+          <span>Confidence</span>
+          <span>{{ (score * 100) | int }}%</span>
+        </div>
+        <div class="score-bar">
+          <div class="score-fill {{ label | lower }}" id="scoreFill"></div>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</main>
+
+<script>
+  function updateCounter(el) {
+    document.getElementById('charCount').textContent = el.value.length;
+  }
+  // Init counter
+  const ta = document.getElementById('textInput');
+  if (ta) updateCounter(ta);
+
+  // Animate score bar
+  {% if score %}
+  setTimeout(() => {
+    const fill = document.getElementById('scoreFill');
+    if (fill) fill.style.width = '{{ (score * 100) | int }}%';
+  }, 100);
+  {% endif %}
+</script>
+
+</body>
+</html>

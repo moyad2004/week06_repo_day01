@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>History — SentimentAI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav>
+  <a href="/analyze" class="nav-brand">
+    <span class="nav-dot"></span>
+    <span class="nav-title">SentimentAI</span>
+  </a>
+  <a href="/analyze">Analyze</a>
+  <a href="/history" class="active">History</a>
+  <a href="/profile">Profile</a>
+  <a href="/logout" class="nav-logout">Logout</a>
+</nav>
+
+<main>
+  <div class="page-header">
+    <div class="page-tag">Analysis Log</div>
+    <h1 class="page-title">Your History</h1>
+  </div>
+
+  <div class="card" style="padding: 0;">
+    {% if records %}
+    <table class="history-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Text</th>
+          <th>Sentiment</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in records %}
+        <tr>
+          <td style="color: var(--muted); font-size: 12px;">{{ loop.index }}</td>
+          <td>
+            <div class="text-snippet">{{ r.input_text }}</div>
+          </td>
+          <td>
+            <span class="badge {{ r.sentiment_label | lower }}">{{ r.sentiment_label }}</span>
+          </td>
+          <td style="color: var(--muted); font-size: 12px; white-space: nowrap;">
+            {{ r.created_at.strftime('%b %d, %H:%M') }}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state">
+      <div class="empty-icon">◌</div>
+      <p>No analyses yet. <a href="/analyze">Run your first →</a></p>
+    </div>
+    {% endif %}
+  </div>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile — SentimentAI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav>
+  <a href="/analyze" class="nav-brand">
+    <span class="nav-dot"></span>
+    <span class="nav-title">SentimentAI</span>
+  </a>
+  <a href="/analyze">Analyze</a>
+  <a href="/history">History</a>
+  <a href="/profile" class="active">Profile</a>
+  <a href="/logout" class="nav-logout">Logout</a>
+</nav>
+
+<main>
+  <div class="page-header">
+    <div class="page-tag">Account</div>
+    <h1 class="page-title">Profile</h1>
+  </div>
+
+  <div class="card">
+    <div class="profile-header">
+      <div class="avatar">{{ user.username[0] | upper }}</div>
+      <div>
+        <div class="profile-name">{{ user.username }}</div>
+        <div class="profile-email">{{ user.email or 'No email set' }}</div>
+      </div>
+    </div>
+
+    <div class="info-row">
+      <span class="key">Member since</span>
+      <span>{{ user.created_at.strftime('%B %d, %Y') }}</span>
+    </div>
+    <div class="info-row">
+      <span class="key">Total analyses</span>
+      <span>{{ total }}</span>
+    </div>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-value">{{ total }}</div>
+      <div class="stat-label">Total</div>
+    </div>
+    <div class="stat-card pos">
+      <div class="stat-value">{{ pos }}</div>
+      <div class="stat-label">Positive</div>
+    </div>
+    <div class="stat-card neg">
+      <div class="stat-value">{{ neg }}</div>
+      <div class="stat-label">Negative</div>
+    </div>
+    <div class="stat-card neu">
+      <div class="stat-value">{{ neu }}</div>
+      <div class="stat-label">Neutral</div>
+    </div>
+  </div>
+
+</main>
+
+</body>
+</html>
